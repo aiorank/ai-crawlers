@@ -72,9 +72,46 @@ Not listed on purpose:
 - **Cohere:** Cohere's crawler page says it doesn't crawl the web to train its models and lists no bot name.
 - **Google-NotebookLM:** replaced by Google-GeminiNotebook; Google supported the old token until August 2026.
 
-## Check your site
+## Install
 
-Requires Node.js 18 or later.
+You need [Node.js](https://nodejs.org) 18 or later. To see which version you have, run `node -v` in a terminal. If the command isn't found, install the LTS version from nodejs.org first.
+
+**Option 1: run it without installing** (easiest for a one-off check)
+
+```bash
+npx github:aiorank/ai-crawlers check example.com
+```
+
+npx downloads the tool, runs it and leaves nothing installed. The first run takes a few seconds.
+
+**Option 2: install the `ai-crawlers` command** (if you'll use it often)
+
+```bash
+npm install -g https://github.com/aiorank/ai-crawlers/tarball/main
+ai-crawlers check example.com
+```
+
+Use the tarball link shown here: `npm install -g github:aiorank/ai-crawlers` installs a command that can't find its files on current npm versions. Run the same install again to update, and `npm uninstall -g ai-crawlers` to remove it.
+
+**Option 3: add it to a project** (to use it from your own code, see [Use it as a library](#use-it-as-a-library))
+
+```bash
+npm install github:aiorank/ai-crawlers
+```
+
+**Or run it from the source**
+
+```bash
+git clone https://github.com/aiorank/ai-crawlers.git
+cd ai-crawlers
+node bin/ai-crawlers.mjs check example.com
+```
+
+It has no dependencies, so there's nothing else to install. `npm test` runs the tests.
+
+The examples below use `npx github:aiorank/ai-crawlers`. If you installed the command (option 2), type `ai-crawlers` instead.
+
+## Check your site
 
 ```bash
 npx github:aiorank/ai-crawlers check example.com
