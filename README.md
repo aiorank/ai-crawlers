@@ -47,9 +47,9 @@ There are three kinds of AI crawler, and they matter differently:
 | `meta-externalfetcher` | Meta | User-triggered | None | [developers.facebook.com](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/) |
 | `CCBot` | Common Crawl | Model training | [JSON](https://index.commoncrawl.org/ccbot.json) | [commoncrawl.org](https://commoncrawl.org/ccbot) |
 | `Bytespider` | ByteDance | Model training | None | None found |
-| `Amazonbot` | Amazon | Model training | None | [developer.amazon.com](https://developer.amazon.com/amazonbot) |
-| `Amzn-SearchBot` | Amazon | AI search & index | None | [developer.amazon.com](https://developer.amazon.com/amazonbot) |
-| `Amzn-User` | Amazon | User-triggered | None | [developer.amazon.com](https://developer.amazon.com/amazonbot) |
+| `Amazonbot` | Amazon | Model training | [JSON](https://amzndevresources.com/amazonbot/amazonbot-ip-addresses.json) | [developer.amazon.com](https://developer.amazon.com/amazonbot) |
+| `Amzn-SearchBot` | Amazon | AI search & index | [JSON](https://amzndevresources.com/amazonbot/searchbot-ip-addresses.json) | [developer.amazon.com](https://developer.amazon.com/amazonbot) |
+| `Amzn-User` | Amazon | User-triggered | [JSON](https://amzndevresources.com/amazonbot/amznuser-ip-addresses.json) | [developer.amazon.com](https://developer.amazon.com/amazonbot) |
 | `DuckAssistBot` | DuckDuckGo | AI search & index | [JSON](https://duckduckgo.com/duckassistbot.json) | [duckduckgo.com](https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot) |
 | `YouBot` | You.com | AI search & index | On the docs page (68.67.112.0/24) | [you.com](https://you.com/docs/youbot) |
 | `AI2Bot` | Ai2 | Model training | None | [allenai.org](https://allenai.org/crawler) |

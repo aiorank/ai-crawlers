@@ -165,27 +165,27 @@
       "token": "Amazonbot",
       "vendor": "Amazon",
       "category": "training",
-      "ipList": null,
+      "ipList": "amazon_bot",
       "docs": "https://developer.amazon.com/amazonbot",
-      "ipListUrl": null
+      "ipListUrl": "https://amzndevresources.com/amazonbot/amazonbot-ip-addresses.json"
     },
     {
       "id": "amzn-searchbot",
       "token": "Amzn-SearchBot",
       "vendor": "Amazon",
       "category": "search",
-      "ipList": null,
+      "ipList": "amazon_searchbot",
       "docs": "https://developer.amazon.com/amazonbot",
-      "ipListUrl": null
+      "ipListUrl": "https://amzndevresources.com/amazonbot/searchbot-ip-addresses.json"
     },
     {
       "id": "amzn-user",
       "token": "Amzn-User",
       "vendor": "Amazon",
       "category": "user",
-      "ipList": null,
+      "ipList": "amazon_user",
       "docs": "https://developer.amazon.com/amazonbot",
-      "ipListUrl": null
+      "ipListUrl": "https://amzndevresources.com/amazonbot/amznuser-ip-addresses.json"
     },
     {
       "id": "duckassistbot",

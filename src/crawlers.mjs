@@ -21,6 +21,9 @@ export const IP_LISTS = {
   duckassistbot: "https://duckduckgo.com/duckassistbot.json",
   mistral_user: "https://mistral.ai/mistralai-user-ips.json",
   mistral_index: "https://mistral.ai/mistralai-index-ips.json",
+  amazon_bot: "https://amzndevresources.com/amazonbot/amazonbot-ip-addresses.json",
+  amazon_searchbot: "https://amzndevresources.com/amazonbot/searchbot-ip-addresses.json",
+  amazon_user: "https://amzndevresources.com/amazonbot/amznuser-ip-addresses.json",
 };
 
 export const CATEGORIES = {
@@ -58,9 +61,9 @@ export const CRAWLERS = [
   { id: "ccbot", token: "CCBot", vendor: "Common Crawl", category: "training", ipList: "ccbot", docs: "https://commoncrawl.org/ccbot" },
   // ByteDance publishes no crawler page or IP list we could find.
   { id: "bytespider", token: "Bytespider", vendor: "ByteDance", category: "training", ipList: null, docs: null },
-  { id: "amazonbot", token: "Amazonbot", vendor: "Amazon", category: "training", ipList: null, docs: "https://developer.amazon.com/amazonbot" },
-  { id: "amzn-searchbot", token: "Amzn-SearchBot", vendor: "Amazon", category: "search", ipList: null, docs: "https://developer.amazon.com/amazonbot" },
-  { id: "amzn-user", token: "Amzn-User", vendor: "Amazon", category: "user", ipList: null, docs: "https://developer.amazon.com/amazonbot" },
+  { id: "amazonbot", token: "Amazonbot", vendor: "Amazon", category: "training", ipList: "amazon_bot", docs: "https://developer.amazon.com/amazonbot" },
+  { id: "amzn-searchbot", token: "Amzn-SearchBot", vendor: "Amazon", category: "search", ipList: "amazon_searchbot", docs: "https://developer.amazon.com/amazonbot" },
+  { id: "amzn-user", token: "Amzn-User", vendor: "Amazon", category: "user", ipList: "amazon_user", docs: "https://developer.amazon.com/amazonbot" },
   { id: "duckassistbot", token: "DuckAssistBot", vendor: "DuckDuckGo", category: "search", ipList: "duckassistbot", docs: "https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot" },
   { id: "youbot", token: "YouBot", vendor: "You.com", category: "search", ipList: null, ipRanges: ["68.67.112.0/24"], docs: "https://you.com/docs/youbot" },
   // Allen Institute for AI: "used to train open language models".

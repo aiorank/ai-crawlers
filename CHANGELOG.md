@@ -2,6 +2,10 @@
 
 Dated changes to the crawler list and the tool. The list's own check date is at the top of the README; the weekly source check moves it forward only when every vendor page and IP list still checks out.
 
+## 1.0.1 (2026-12-23)
+
+- Amazon publishes IP lists for Amazonbot, Amzn-SearchBot and Amzn-User (on developer.amazon.com/amazonbot). `verify`, `logs` and `firewall` now check those three crawlers too; 16 IP lists in all.
+
 ## 1.0.0 (2026-12-23)
 
 - First release: 26 AI crawlers and 2 robots.txt-only tokens, each from the vendor's own documentation.
