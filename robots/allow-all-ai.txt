@@ -1,0 +1,29 @@
+# Allow every AI crawler
+# You want AI assistants to read, cite and learn from your site.
+# AI crawler list checked 2026-12-23: https://github.com/aiorank/ai-crawlers
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-CloudVertexBot
+User-agent: Applebot
+User-agent: meta-externalagent
+User-agent: meta-webindexer
+User-agent: meta-externalfetcher
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: Amzn-SearchBot
+User-agent: Amzn-User
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: MistralAI-Index
+User-agent: MistralAI-Training
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /

@@ -1,0 +1,21 @@
+{
+  "name": "ai-crawlers",
+  "version": "1.0.0",
+  "description": "The AI crawler list (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and more) with vendor docs and IP ranges, an RFC 9309 robots.txt checker, IP verification and robots.txt templates. No dependencies.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": { ".": "./src/index.mjs", "./data/ai-crawlers.json": "./data/ai-crawlers.json" },
+  "bin": { "ai-crawlers": "./bin/ai-crawlers.mjs" },
+  "files": ["src", "bin", "data", "robots"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/robots.test.mjs test/crawlers.test.mjs && node scripts/build.mjs --check"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["ai-crawlers", "gptbot", "oai-searchbot", "claudebot", "perplexitybot", "robots.txt", "llms.txt", "ai-bots", "geo", "aeo", "ai-visibility", "crawler-verification"],
+  "homepage": "https://github.com/aiorank/ai-crawlers#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/aiorank/ai-crawlers.git" },
+  "bugs": { "url": "https://github.com/aiorank/ai-crawlers/issues" },
+  "author": "AIORank (https://www.aiorank.io)",
+  "license": "MIT"
+}

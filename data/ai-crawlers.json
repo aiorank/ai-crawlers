@@ -1,0 +1,225 @@
+{
+  "checked": "2026-12-23",
+  "source": "https://github.com/aiorank/ai-crawlers",
+  "categories": {
+    "training": "Collects pages to train AI models",
+    "search": "Builds an AI search index that answers are drawn from",
+    "user": "Fetches a page because a person asked an AI assistant something"
+  },
+  "crawlers": [
+    {
+      "id": "gptbot",
+      "token": "GPTBot",
+      "vendor": "OpenAI",
+      "category": "training",
+      "ipList": "openai_gptbot",
+      "docs": "https://developers.openai.com/api/docs/bots",
+      "ipListUrl": "https://openai.com/gptbot.json"
+    },
+    {
+      "id": "oai-searchbot",
+      "token": "OAI-SearchBot",
+      "vendor": "OpenAI",
+      "category": "search",
+      "ipList": "openai_searchbot",
+      "docs": "https://developers.openai.com/api/docs/bots",
+      "ipListUrl": "https://openai.com/searchbot.json"
+    },
+    {
+      "id": "chatgpt-user",
+      "token": "ChatGPT-User",
+      "vendor": "OpenAI",
+      "category": "user",
+      "ipList": "openai_chatgpt_user",
+      "docs": "https://developers.openai.com/api/docs/bots",
+      "ipListUrl": "https://openai.com/chatgpt-user.json"
+    },
+    {
+      "id": "claudebot",
+      "token": "ClaudeBot",
+      "vendor": "Anthropic",
+      "category": "training",
+      "ipList": "anthropic",
+      "docs": "https://support.claude.com/en/articles/8896518",
+      "ipListUrl": "https://claude.com/crawling/bots.json"
+    },
+    {
+      "id": "claude-searchbot",
+      "token": "Claude-SearchBot",
+      "vendor": "Anthropic",
+      "category": "search",
+      "ipList": "anthropic",
+      "docs": "https://support.claude.com/en/articles/8896518",
+      "ipListUrl": "https://claude.com/crawling/bots.json"
+    },
+    {
+      "id": "claude-user",
+      "token": "Claude-User",
+      "vendor": "Anthropic",
+      "category": "user",
+      "ipList": "anthropic",
+      "docs": "https://support.claude.com/en/articles/8896518",
+      "ipListUrl": "https://claude.com/crawling/bots.json"
+    },
+    {
+      "id": "perplexitybot",
+      "token": "PerplexityBot",
+      "vendor": "Perplexity",
+      "category": "search",
+      "ipList": "perplexity_bot",
+      "docs": "https://docs.perplexity.ai/guides/bots",
+      "ipListUrl": "https://www.perplexity.ai/perplexitybot.json"
+    },
+    {
+      "id": "perplexity-user",
+      "token": "Perplexity-User",
+      "vendor": "Perplexity",
+      "category": "user",
+      "ipList": "perplexity_user",
+      "docs": "https://docs.perplexity.ai/guides/bots",
+      "ipListUrl": "https://www.perplexity.ai/perplexity-user.json"
+    },
+    {
+      "id": "google-cloudvertexbot",
+      "token": "Google-CloudVertexBot",
+      "vendor": "Google",
+      "category": "search",
+      "ipList": "google_common",
+      "docs": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers",
+      "ipListUrl": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json"
+    },
+    {
+      "id": "applebot",
+      "token": "Applebot",
+      "vendor": "Apple",
+      "category": "search",
+      "ipList": "applebot",
+      "docs": "https://support.apple.com/en-us/119829",
+      "ipListUrl": "https://search.developer.apple.com/applebot.json"
+    },
+    {
+      "id": "meta-externalagent",
+      "token": "meta-externalagent",
+      "vendor": "Meta",
+      "category": "training",
+      "ipList": null,
+      "docs": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/",
+      "ipListUrl": null
+    },
+    {
+      "id": "meta-webindexer",
+      "token": "meta-webindexer",
+      "vendor": "Meta",
+      "category": "search",
+      "ipList": null,
+      "docs": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/",
+      "ipListUrl": null
+    },
+    {
+      "id": "meta-externalfetcher",
+      "token": "meta-externalfetcher",
+      "vendor": "Meta",
+      "category": "user",
+      "ipList": null,
+      "docs": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/",
+      "ipListUrl": null
+    },
+    {
+      "id": "ccbot",
+      "token": "CCBot",
+      "vendor": "Common Crawl",
+      "category": "training",
+      "ipList": "ccbot",
+      "docs": "https://commoncrawl.org/ccbot",
+      "ipListUrl": "https://index.commoncrawl.org/ccbot.json"
+    },
+    {
+      "id": "bytespider",
+      "token": "Bytespider",
+      "vendor": "ByteDance",
+      "category": "training",
+      "ipList": null,
+      "docs": null,
+      "ipListUrl": null
+    },
+    {
+      "id": "amazonbot",
+      "token": "Amazonbot",
+      "vendor": "Amazon",
+      "category": "training",
+      "ipList": null,
+      "docs": "https://developer.amazon.com/amazonbot",
+      "ipListUrl": null
+    },
+    {
+      "id": "amzn-searchbot",
+      "token": "Amzn-SearchBot",
+      "vendor": "Amazon",
+      "category": "search",
+      "ipList": null,
+      "docs": "https://developer.amazon.com/amazonbot",
+      "ipListUrl": null
+    },
+    {
+      "id": "amzn-user",
+      "token": "Amzn-User",
+      "vendor": "Amazon",
+      "category": "user",
+      "ipList": null,
+      "docs": "https://developer.amazon.com/amazonbot",
+      "ipListUrl": null
+    },
+    {
+      "id": "duckassistbot",
+      "token": "DuckAssistBot",
+      "vendor": "DuckDuckGo",
+      "category": "search",
+      "ipList": "duckassistbot",
+      "docs": "https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot",
+      "ipListUrl": "https://duckduckgo.com/duckassistbot.json"
+    },
+    {
+      "id": "mistralai-user",
+      "token": "MistralAI-User",
+      "vendor": "Mistral",
+      "category": "user",
+      "ipList": "mistral_user",
+      "docs": "https://docs.mistral.ai/robots",
+      "ipListUrl": "https://mistral.ai/mistralai-user-ips.json"
+    },
+    {
+      "id": "mistralai-index",
+      "token": "MistralAI-Index",
+      "vendor": "Mistral",
+      "category": "search",
+      "ipList": "mistral_index",
+      "docs": "https://docs.mistral.ai/robots",
+      "ipListUrl": "https://mistral.ai/mistralai-index-ips.json"
+    },
+    {
+      "id": "mistralai-training",
+      "token": "MistralAI-Training",
+      "vendor": "Mistral",
+      "category": "training",
+      "ipList": null,
+      "docs": "https://docs.mistral.ai/robots",
+      "ipListUrl": null
+    }
+  ],
+  "robotsOnlyTokens": [
+    {
+      "id": "google-extended",
+      "token": "Google-Extended",
+      "vendor": "Google",
+      "controls": "Whether Google may use your pages for its Gemini models. Doesn't affect Google Search.",
+      "docs": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"
+    },
+    {
+      "id": "applebot-extended",
+      "token": "Applebot-Extended",
+      "vendor": "Apple",
+      "controls": "Whether Apple may use pages Applebot fetched to train its AI models. Doesn't affect Apple search features.",
+      "docs": "https://support.apple.com/en-us/119829"
+    }
+  ]
+}
