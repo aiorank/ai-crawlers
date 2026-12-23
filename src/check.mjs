@@ -2,7 +2,11 @@
 // crawler, llms.txt, and the page's own noindex signals. Read-only: two or
 // three GET requests, no API key.
 import { CRAWLERS, ROBOTS_ONLY_TOKENS } from "./crawlers.mjs";
-import { parseRobots, canFetch } from "./robots.mjs";
+import { parseRobots, canFetch, contentSignals } from "./robots.mjs";
+
+// Google plans to read a shared AI-training preference from a robots.txt
+// group named "__usage_ai-training" (early 2027, per its crawler docs).
+export const TRAINING_PREFERENCE_TOKEN = "__usage_ai-training";
 
 export const USER_AGENT = "ai-crawlers-check/1.0 (+https://github.com/aiorank/ai-crawlers)";
 
@@ -59,6 +63,8 @@ export function pageSignals(html, headers) {
  *   target, robots: { status, found, error?, sitemaps },
  *   crawlers: [{ id, token, vendor, category, allowed, matchedRule, group }],
  *   robotsOnly: [{ id, token, allowed, matchedRule }],
+ *   signals: { "*": { search, "ai-input", "ai-train", use }, <token>: {...} },
+ *   trainingPreference: { allowed } | null   (a "__usage_ai-training" group),
  *   llmsTxt: { status, found, h1, links, issues },
  *   page: { status, noindex, nosnippet, noai } | null
  * }
@@ -87,7 +93,29 @@ export async function checkSite(input, { path, fetchImpl = fetch, skipPage = fal
     robots: { status: robotsRes.status, found: robotsRes.ok, unreachable, error: robotsRes.error || null, sitemaps: parsed.sitemaps },
     crawlers: CRAWLERS.map(c => ({ id: c.id, token: c.token, vendor: c.vendor, category: c.category, ...verdict(c.token) })),
     robotsOnly: ROBOTS_ONLY_TOKENS.map(c => ({ id: c.id, token: c.token, vendor: c.vendor, ...verdict(c.token) })),
+    signals: contentSignals(parsed),
+    trainingPreference: parsed.groups.some(g => g.agents.includes(TRAINING_PREFERENCE_TOKEN))
+      ? { allowed: canFetch(parsed, TRAINING_PREFERENCE_TOKEN, "/").allowed } : null,
     llmsTxt: { status: llmsRes.status, found: !!llms, ...(llms || { h1: false, links: 0, issues: [] }) },
     page: pageRes ? { status: pageRes.status, ...(pageRes.ok ? pageSignals(pageRes.text, pageRes.headers) : {}) } : null,
   };
+}
+
+/**
+ * Which crawlers make a check fail. failOn:
+ *   "search" (default) — any AI search or user-triggered crawler is blocked
+ *   "any"              — any AI crawler at all is blocked
+ *   "none"             — never fail
+ *   "gptbot,perplexitybot" — any of these crawler ids (or tokens) is blocked
+ * A robots.txt that can't be read fails "search" and "any" too.
+ * → [{ id, token, category }] (empty = pass)
+ */
+export function failures(result, failOn = "search") {
+  const mode = String(failOn || "search").trim().toLowerCase();
+  if (mode === "none") return [];
+  const blocked = result.crawlers.filter(c => !c.allowed);
+  if (mode === "search") return blocked.filter(c => c.category !== "training");
+  if (mode === "any") return blocked;
+  const want = new Set(mode.split(",").map(x => x.trim()).filter(Boolean));
+  return blocked.filter(c => want.has(c.id) || want.has(c.token.toLowerCase()));
 }

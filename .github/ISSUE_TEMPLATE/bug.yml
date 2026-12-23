@@ -1,0 +1,22 @@
+name: Checker bug
+description: The checker, log reader or firewall rules gave a wrong answer or crashed.
+labels: ["bug"]
+body:
+  - type: input
+    id: command
+    attributes:
+      label: Command you ran
+      placeholder: npx github:aiorank/ai-crawlers check example.com
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: For robots.txt answers, paste the relevant part of the robots.txt.
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node.js version (node -v)

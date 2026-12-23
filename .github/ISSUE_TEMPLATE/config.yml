@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: AIORank (track which AI crawlers visit and whether AI names you)
+    url: https://www.aiorank.io/?utm_source=github&utm_medium=referral&utm_campaign=ai-crawlers
+    about: The product this list comes from.

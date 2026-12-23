@@ -1,0 +1,53 @@
+name: Add an AI crawler
+description: Suggest an AI crawler that's missing from the list.
+title: "Add crawler: "
+labels: ["new crawler"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We only list crawlers that their company documents. Tokens seen only in logs or on other lists can't be added: anyone can send any user agent.
+  - type: input
+    id: token
+    attributes:
+      label: User agent token
+      description: The name the crawler sends and robots.txt uses, e.g. GPTBot.
+      placeholder: ExampleBot
+    validations:
+      required: true
+  - type: input
+    id: company
+    attributes:
+      label: Company
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: The company's own page about this crawler
+      description: Required. A link on the company's site that names the token and says what it does.
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: What it does
+      options:
+        - Model training
+        - AI search & index
+        - Fetches a page because a person asked an assistant (user-triggered)
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: iplist
+    attributes:
+      label: Published IP list (if any)
+      description: A JSON file or page from the company listing the crawler's IP ranges.
+      placeholder: https://
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Does it follow robots.txt? Has the token changed?

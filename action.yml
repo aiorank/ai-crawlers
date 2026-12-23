@@ -1,0 +1,33 @@
+name: "AI crawler access check"
+description: "Fail the build when robots.txt blocks ChatGPT, Perplexity, Claude or other AI search crawlers from your site."
+author: "AIORank"
+branding:
+  icon: "eye"
+  color: "yellow"
+inputs:
+  url:
+    description: "Site or page to check, e.g. example.com or https://example.com/pricing"
+    required: true
+  fail-on:
+    description: "search (default): fail when an AI search or user-triggered crawler is blocked. any: fail when any AI crawler is blocked. none: report only. Or a comma-separated list of crawler ids, e.g. gptbot,perplexitybot"
+    required: false
+    default: "search"
+outputs:
+  blocked:
+    description: "Comma-separated tokens of the crawlers that made the check fail (empty when it passed)"
+    value: ${{ steps.check.outputs.blocked }}
+runs:
+  using: "composite"
+  steps:
+    - id: check
+      shell: bash
+      env:
+        AIC_URL: ${{ inputs.url }}
+        AIC_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        set +e
+        node "$GITHUB_ACTION_PATH/bin/ai-crawlers.mjs" check "$AIC_URL" --fail-on "$AIC_FAIL_ON" --summary --json > "$RUNNER_TEMP/ai-crawlers.json"
+        code=$?
+        node -e 'const r=require(process.argv[1]); console.log("blocked=" + (r.failed||[]).map(c=>c.token).join(","))' "$RUNNER_TEMP/ai-crawlers.json" >> "$GITHUB_OUTPUT"
+        node "$GITHUB_ACTION_PATH/bin/ai-crawlers.mjs" check "$AIC_URL" --fail-on "$AIC_FAIL_ON"
+        exit $code

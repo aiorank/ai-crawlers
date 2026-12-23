@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this list or tool, please cite it as below."
+title: "ai-crawlers: the AI crawler list, robots.txt checker and IP verification"
+type: software
+authors:
+  - name: "AIORank"
+    website: "https://www.aiorank.io"
+repository-code: "https://github.com/aiorank/ai-crawlers"
+url: "https://github.com/aiorank/ai-crawlers"
+abstract: "A maintained list of the AI crawlers that read websites (OpenAI, Anthropic, Perplexity, Google, Apple, Meta, Amazon, Mistral and others), each taken from the company's own documentation with its published IP ranges, plus an RFC 9309 robots.txt checker, a log analyzer, IP verification, firewall rules and robots.txt templates."
+keywords:
+  - ai crawlers
+  - robots.txt
+  - GPTBot
+  - ClaudeBot
+  - PerplexityBot
+  - llms.txt
+  - generative engine optimization
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-23"

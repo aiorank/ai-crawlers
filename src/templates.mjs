@@ -24,6 +24,13 @@ export const TEMPLATES = {
   },
 };
 
+// The matching Content Signal (contentsignals.org) for each template.
+const SIGNALS = {
+  "allow-all-ai": "search=yes, ai-input=yes, ai-train=yes",
+  "search-not-training": "search=yes, ai-input=yes, ai-train=no",
+  "block-all-ai": "search=yes, ai-input=no, ai-train=no",
+};
+
 /** Template id → robots.txt text. */
 export function robotsTemplate(id) {
   const t = TEMPLATES[id];
@@ -33,6 +40,10 @@ export function robotsTemplate(id) {
     `# ${t.title}`,
     `# ${t.when}`,
     `# AI crawler list checked ${CHECKED}: https://github.com/aiorank/ai-crawlers`,
+    "#",
+    "# Optional: say the same to every other bot with a Content Signal (contentsignals.org).",
+    "# Add this line inside your existing \"User-agent: *\" group:",
+    `#   Content-Signal: ${SIGNALS[id]}`,
     "",
   ];
   const allow = t.allow(), disallow = t.disallow();

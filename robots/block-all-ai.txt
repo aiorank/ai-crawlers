@@ -1,6 +1,10 @@
 # Block every AI crawler
 # You don't want AI tools to use your site at all. AI assistants then can't cite your pages.
 # AI crawler list checked 2026-12-23: https://github.com/aiorank/ai-crawlers
+#
+# Optional: say the same to every other bot with a Content Signal (contentsignals.org).
+# Add this line inside your existing "User-agent: *" group:
+#   Content-Signal: search=yes, ai-input=no, ai-train=no
 
 User-agent: GPTBot
 User-agent: OAI-SearchBot

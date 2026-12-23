@@ -12,3 +12,48 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
+
+  # The GitHub Action, as other repos use it.
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: aic
+        uses: ./
+        with:
+          url: aiorank.io
+      - run: test -z "${{ steps.aic.outputs.blocked }}"
+
+  # The firewall rules on real servers: a fake GPTBot (from 127.0.0.1, which
+  # is in no vendor's ranges) is refused, a normal visitor and an AI crawler
+  # without a published IP list are not.
+  firewall:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -q && sudo apt-get install -y -q nginx apache2
+      - name: nginx
+        run: |
+          node bin/ai-crawlers.mjs firewall nginx | sudo tee /etc/nginx/conf.d/ai-crawlers.conf > /dev/null
+          sudo sed -i 's/^\(\s*\)location \/ {/\1if ($ai_crawler_fake) { return 403; }\n&/' /etc/nginx/sites-enabled/default
+          sudo nginx -t
+          sudo systemctl restart nginx
+          code() { curl -s -o /dev/null -w "%{http_code}" -A "$1" http://127.0.0.1/; }
+          test "$(code 'Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)')" = 403
+          test "$(code 'Mozilla/5.0 (compatible; ClaudeBot/1.0)')" = 403
+          test "$(code 'Mozilla/5.0 (Windows NT 10.0) Chrome/131')" = 200
+          test "$(code 'Mozilla/5.0 (compatible; Bytespider)')" = 200
+          sudo systemctl stop nginx
+      - name: apache
+        run: |
+          node bin/ai-crawlers.mjs firewall apache | sudo tee /etc/apache2/conf-enabled/ai-crawlers.conf > /dev/null
+          sudo apachectl -t
+          sudo systemctl restart apache2
+          code() { curl -s -o /dev/null -w "%{http_code}" -A "$1" http://127.0.0.1/; }
+          test "$(code 'Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)')" = 403
+          test "$(code 'Mozilla/5.0 (compatible; ClaudeBot/1.0)')" = 403
+          test "$(code 'Mozilla/5.0 (Windows NT 10.0) Chrome/131')" = 200
+          test "$(code 'Mozilla/5.0 (compatible; Bytespider)')" = 200

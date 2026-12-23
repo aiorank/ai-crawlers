@@ -1,0 +1,25 @@
+name: Something in the list is wrong
+description: A crawler's token, category, docs link or IP list has changed or is wrong.
+title: "Fix: "
+labels: ["correction"]
+body:
+  - type: input
+    id: token
+    attributes:
+      label: Which crawler
+      placeholder: GPTBot
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What's wrong, and what it should be
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: The company's page that shows it
+      placeholder: https://
+    validations:
+      required: true
