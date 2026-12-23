@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { CRAWLERS, ROBOTS_ONLY_TOKENS, IP_LISTS, CATEGORIES, identify } from "../src/crawlers.mjs";
-import { verifyIp, parseIp, ipInCidr, prefixesFromJson } from "../src/ip.mjs";
+import { verifyIp, parseIp, parseCidr, ipInCidr, prefixesFromJson } from "../src/ip.mjs";
 import { robotsTemplate, TEMPLATES } from "../src/templates.mjs";
 import { canFetch } from "../src/robots.mjs";
 import { llmsTxtFormat, pageSignals, targetOf, checkSite } from "../src/check.mjs";
@@ -13,6 +13,7 @@ test("every crawler is well formed", () => {
     assert.ok(CATEGORIES[c.category], `${c.id} category`);
     assert.ok(c.ipList === null || IP_LISTS[c.ipList], `${c.id} ipList`);
     assert.ok(c.docs === null || /^https:\/\//.test(c.docs), `${c.id} docs`);
+    for (const r of c.ipRanges || []) assert.ok(parseCidr(r), `${c.id} range ${r}`);
   }
 });
 
@@ -34,6 +35,8 @@ test("IP verification", () => {
   assert.equal(verifyIp("gptbot", "not-an-ip", cidrs), "failed");
   assert.equal(verifyIp("bytespider", "8.8.8.8", cidrs), "unverifiable");
   assert.equal(verifyIp("gptbot", "8.8.8.8", []), "unverifiable");
+  assert.equal(verifyIp("youbot", "68.67.112.40"), "verified"); // range printed on You.com's page
+  assert.equal(verifyIp("youbot", "8.8.8.8"), "failed");
   assert.equal(parseIp("256.1.1.1"), null);
   assert.equal(ipInCidr("10.0.0.1", "10.0.0.0/8"), true);
 });

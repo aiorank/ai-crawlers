@@ -85,8 +85,26 @@
       "vendor": "Google",
       "category": "search",
       "ipList": "google_common",
-      "docs": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers",
+      "docs": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
       "ipListUrl": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json"
+    },
+    {
+      "id": "google-agent",
+      "token": "Google-Agent",
+      "vendor": "Google",
+      "category": "user",
+      "ipList": "google_user_agents",
+      "docs": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "ipListUrl": "https://developers.google.com/static/crawling/ipranges/user-triggered-agents.json"
+    },
+    {
+      "id": "google-gemininotebook",
+      "token": "Google-GeminiNotebook",
+      "vendor": "Google",
+      "category": "user",
+      "ipList": null,
+      "docs": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "ipListUrl": null
     },
     {
       "id": "applebot",
@@ -179,6 +197,27 @@
       "ipListUrl": "https://duckduckgo.com/duckassistbot.json"
     },
     {
+      "id": "youbot",
+      "token": "YouBot",
+      "vendor": "You.com",
+      "category": "search",
+      "ipList": null,
+      "ipRanges": [
+        "68.67.112.0/24"
+      ],
+      "docs": "https://you.com/docs/youbot",
+      "ipListUrl": null
+    },
+    {
+      "id": "ai2bot",
+      "token": "AI2Bot",
+      "vendor": "Ai2",
+      "category": "training",
+      "ipList": null,
+      "docs": "https://allenai.org/crawler",
+      "ipListUrl": null
+    },
+    {
       "id": "mistralai-user",
       "token": "MistralAI-User",
       "vendor": "Mistral",
@@ -212,7 +251,7 @@
       "token": "Google-Extended",
       "vendor": "Google",
       "controls": "Whether Google may use your pages for its Gemini models. Doesn't affect Google Search.",
-      "docs": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"
+      "docs": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
     },
     {
       "id": "applebot-extended",

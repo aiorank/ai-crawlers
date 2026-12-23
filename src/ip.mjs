@@ -86,14 +86,16 @@ export async function fetchRanges(listId, { fetchImpl = fetch, timeoutMs = 15000
 }
 
 /**
- * crawler: an entry of CRAWLERS (or its id); cidrs: that vendor's ranges.
+ * crawler: an entry of CRAWLERS (or its id); cidrs: that vendor's ranges
+ * (optional for crawlers whose docs print their ranges: ipRanges).
  * → "verified" (inside the vendor's ranges), "failed" (the vendor publishes
  *   ranges and the IP isn't in them: most likely a fake), or "unverifiable"
  *   (the vendor publishes no list, or none was given).
  */
 export function verifyIp(crawler, ip, cidrs) {
   const c = typeof crawler === "string" ? CRAWLERS.find(x => x.id === crawler.toLowerCase()) : crawler;
-  if (!c?.ipList || !cidrs?.length) return "unverifiable";
+  if (!cidrs?.length && c?.ipRanges?.length) cidrs = c.ipRanges; // ranges printed on the vendor's page
+  if (!(c?.ipList || c?.ipRanges?.length) || !cidrs?.length) return "unverifiable";
   const a = parseIp(ip);
   if (!a) return "failed";
   return cidrs.some(cidr => ipInCidr(a, cidr)) ? "verified" : "failed";

@@ -1,6 +1,6 @@
 # AI crawlers: the list, robots.txt rules and a free checker
 
-A maintained list of the <!-- count -->22<!-- /count --> AI crawlers that read websites for ChatGPT, Claude, Perplexity, Gemini, Apple, Meta, Amazon, Mistral and others. Each entry links the vendor's own documentation and IP list. Last checked <!-- checked -->2026-12-23<!-- /checked -->.
+A maintained list of the <!-- count -->26<!-- /count --> AI crawlers that read websites for ChatGPT, Claude, Perplexity, Gemini, Apple, Meta, Amazon, Mistral and others. Each entry links the vendor's own documentation and IP list. Last checked <!-- checked -->2026-12-23<!-- /checked -->.
 
 It comes with a free checker that tells you which AI crawlers your robots.txt lets in. It needs no API key and no sign-up:
 
@@ -35,7 +35,9 @@ There are three kinds of AI crawler, and they matter differently:
 | `Claude-User` | Anthropic | User-triggered | [JSON](https://claude.com/crawling/bots.json) | [support.claude.com](https://support.claude.com/en/articles/8896518) |
 | `PerplexityBot` | Perplexity | AI search & index | [JSON](https://www.perplexity.ai/perplexitybot.json) | [docs.perplexity.ai](https://docs.perplexity.ai/guides/bots) |
 | `Perplexity-User` | Perplexity | User-triggered | [JSON](https://www.perplexity.ai/perplexity-user.json) | [docs.perplexity.ai](https://docs.perplexity.ai/guides/bots) |
-| `Google-CloudVertexBot` | Google | AI search & index | [JSON](https://developers.google.com/static/crawling/ipranges/common-crawlers.json) | [developers.google.com](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) |
+| `Google-CloudVertexBot` | Google | AI search & index | [JSON](https://developers.google.com/static/crawling/ipranges/common-crawlers.json) | [developers.google.com](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers) |
+| `Google-Agent` | Google | User-triggered | [JSON](https://developers.google.com/static/crawling/ipranges/user-triggered-agents.json) | [developers.google.com](https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers) |
+| `Google-GeminiNotebook` | Google | User-triggered | None | [developers.google.com](https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers) |
 | `Applebot` | Apple | AI search & index | [JSON](https://search.developer.apple.com/applebot.json) | [support.apple.com](https://support.apple.com/en-us/119829) |
 | `meta-externalagent` | Meta | Model training | None | [developers.facebook.com](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/) |
 | `meta-webindexer` | Meta | AI search & index | None | [developers.facebook.com](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/) |
@@ -46,6 +48,8 @@ There are three kinds of AI crawler, and they matter differently:
 | `Amzn-SearchBot` | Amazon | AI search & index | None | [developer.amazon.com](https://developer.amazon.com/amazonbot) |
 | `Amzn-User` | Amazon | User-triggered | None | [developer.amazon.com](https://developer.amazon.com/amazonbot) |
 | `DuckAssistBot` | DuckDuckGo | AI search & index | [JSON](https://duckduckgo.com/duckassistbot.json) | [duckduckgo.com](https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot) |
+| `YouBot` | You.com | AI search & index | On the docs page (68.67.112.0/24) | [you.com](https://you.com/docs/youbot) |
+| `AI2Bot` | Ai2 | Model training | None | [allenai.org](https://allenai.org/crawler) |
 | `MistralAI-User` | Mistral | User-triggered | [JSON](https://mistral.ai/mistralai-user-ips.json) | [docs.mistral.ai](https://docs.mistral.ai/robots) |
 | `MistralAI-Index` | Mistral | AI search & index | [JSON](https://mistral.ai/mistralai-index-ips.json) | [docs.mistral.ai](https://docs.mistral.ai/robots) |
 | `MistralAI-Training` | Mistral | Model training | None | [docs.mistral.ai](https://docs.mistral.ai/robots) |
@@ -54,13 +58,19 @@ robots.txt-only tokens (they never show up in a user agent):
 
 | Token | Company | What it controls |
 |---|---|---|
-| `Google-Extended` | Google | Whether Google may use your pages for its Gemini models. Doesn't affect Google Search. [Docs](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) |
+| `Google-Extended` | Google | Whether Google may use your pages for its Gemini models. Doesn't affect Google Search. [Docs](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers) |
 | `Applebot-Extended` | Apple | Whether Apple may use pages Applebot fetched to train its AI models. Doesn't affect Apple search features. [Docs](https://support.apple.com/en-us/119829) |
 <!-- table:end -->
 
 The same list as JSON: [`data/ai-crawlers.json`](data/ai-crawlers.json).
 
-Not listed on purpose: Googlebot and Bingbot (ordinary search crawlers, even though Google's AI Overviews and AI Mode use Google's search index), and OAI-AdsBot (ad landing-page checks).
+Not listed on purpose:
+
+- **Googlebot and Bingbot:** ordinary search crawlers, even though Google's AI Overviews and AI Mode and Microsoft Copilot answer from those search indexes. Blocking them removes you from search too.
+- **OAI-AdsBot:** OpenAI's ad landing-page check, not used for answers or training.
+- **xAI (Grok):** xAI publishes no crawler token or robots.txt guidance that we could find. Tokens seen elsewhere come from observed traffic, not from xAI.
+- **Cohere:** Cohere's crawler page says it doesn't crawl the web to train its models and lists no bot name.
+- **Google-NotebookLM:** replaced by Google-GeminiNotebook; Google supported the old token until August 2026.
 
 ## Check your site
 
@@ -151,7 +161,7 @@ No. GPTBot is OpenAI's training crawler. ChatGPT search uses OAI-SearchBot, and 
 A robots.txt token, not a crawler. Googlebot reads it to decide whether Google may use your pages for its Gemini models. It doesn't change how you appear in Google Search.
 
 **How do I know if a "GPTBot" visit is real?**
-Run `verify` with the IP from your logs. OpenAI, Anthropic, Perplexity, Google, Apple, Common Crawl, DuckDuckGo and Mistral publish their IP ranges. Meta, Amazon and ByteDance don't publish a machine-readable list, so their visits can't be verified this way.
+Run `verify` with the IP from your logs. OpenAI, Anthropic, Perplexity, Google, Apple, Common Crawl, DuckDuckGo and Mistral publish their IP ranges. You.com prints its range on its docs page. Meta, Amazon, ByteDance and Ai2 don't publish a list, so their visits can't be verified this way.
 
 **Does llms.txt help AI cite me?**
 llms.txt is a proposed standard ([llmstxt.org](https://llmstxt.org)): a Markdown file listing your key pages for AI tools. No AI company has said it uses llms.txt for ranking. It's cheap to add and the checker validates its format.

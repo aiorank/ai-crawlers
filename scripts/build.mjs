@@ -34,7 +34,7 @@ const label = { training: "Model training", search: "AI search & index", user: "
 const table = [
   "| Crawler (user agent token) | Company | What it does | Published IP list | Docs |",
   "|---|---|---|---|---|",
-  ...CRAWLERS.map(c => `| \`${c.token}\` | ${c.vendor} | ${label[c.category]} | ${c.ipList ? `[JSON](${IP_LISTS[c.ipList]})` : "None"} | ${c.docs ? `[${new URL(c.docs).hostname.replace(/^www\./, "")}](${c.docs})` : "None found"} |`),
+  ...CRAWLERS.map(c => `| \`${c.token}\` | ${c.vendor} | ${label[c.category]} | ${c.ipList ? `[JSON](${IP_LISTS[c.ipList]})` : c.ipRanges?.length ? `On the docs page (${c.ipRanges.join(", ")})` : "None"} | ${c.docs ? `[${new URL(c.docs).hostname.replace(/^www\./, "")}](${c.docs})` : "None found"} |`),
   "",
   "robots.txt-only tokens (they never show up in a user agent):",
   "",

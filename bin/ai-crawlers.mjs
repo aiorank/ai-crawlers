@@ -35,7 +35,7 @@ async function main() {
 
   if (cmd === "list") {
     if (json) return void console.log(JSON.stringify(CRAWLERS, null, 2));
-    for (const c of CRAWLERS) console.log(`${pad(c.token, 24)} ${pad(c.vendor, 14)} ${pad(c.category, 9)} ${c.ipList ? "IP list" : dim("no IP list")}`);
+    for (const c of CRAWLERS) console.log(`${pad(c.token, 24)} ${pad(c.vendor, 14)} ${pad(c.category, 9)} ${c.ipList || c.ipRanges ? "IP list" : dim("no IP list")}`);
     return;
   }
 
@@ -50,8 +50,8 @@ async function main() {
     const c = crawlerById(flag("bot")) || null;
     if (!arg || !c) throw new Error(`Give an IP and --bot <id>. Ids: ${CRAWLERS.map(x => x.id).join(", ")}`);
     let result = "unverifiable", note = `${c.vendor} publishes no IP list for ${c.token}.`;
-    if (c.ipList) {
-      const cidrs = await fetchRanges(c.ipList);
+    if (c.ipList || c.ipRanges?.length) {
+      const cidrs = c.ipList ? await fetchRanges(c.ipList) : c.ipRanges;
       result = verifyIp(c, arg, cidrs);
       note = result === "verified" ? `Inside ${c.vendor}'s published ranges.` : `Not in ${c.vendor}'s published ranges: probably a fake ${c.token}.`;
     }

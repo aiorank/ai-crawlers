@@ -15,6 +15,7 @@ export const IP_LISTS = {
   perplexity_bot: "https://www.perplexity.ai/perplexitybot.json",
   perplexity_user: "https://www.perplexity.ai/perplexity-user.json",
   google_common: "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+  google_user_agents: "https://developers.google.com/static/crawling/ipranges/user-triggered-agents.json",
   applebot: "https://search.developer.apple.com/applebot.json",
   ccbot: "https://index.commoncrawl.org/ccbot.json",
   duckassistbot: "https://duckduckgo.com/duckassistbot.json",
@@ -31,7 +32,8 @@ export const CATEGORIES = {
 // token: the product token in the user agent and in robots.txt
 // (matched case-insensitively as a whole word).
 // ipList: key in IP_LISTS, or null when the vendor publishes no
-// machine-readable list.
+// machine-readable list. ipRanges: CIDRs the vendor prints on its docs page
+// when it has no list file (used by verifyIp when there's no ipList).
 export const CRAWLERS = [
   { id: "gptbot", token: "GPTBot", vendor: "OpenAI", category: "training", ipList: "openai_gptbot", docs: "https://developers.openai.com/api/docs/bots" },
   { id: "oai-searchbot", token: "OAI-SearchBot", vendor: "OpenAI", category: "search", ipList: "openai_searchbot", docs: "https://developers.openai.com/api/docs/bots" },
@@ -41,7 +43,12 @@ export const CRAWLERS = [
   { id: "claude-user", token: "Claude-User", vendor: "Anthropic", category: "user", ipList: "anthropic", docs: "https://support.claude.com/en/articles/8896518" },
   { id: "perplexitybot", token: "PerplexityBot", vendor: "Perplexity", category: "search", ipList: "perplexity_bot", docs: "https://docs.perplexity.ai/guides/bots" },
   { id: "perplexity-user", token: "Perplexity-User", vendor: "Perplexity", category: "user", ipList: "perplexity_user", docs: "https://docs.perplexity.ai/guides/bots" },
-  { id: "google-cloudvertexbot", token: "Google-CloudVertexBot", vendor: "Google", category: "search", ipList: "google_common", docs: "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers" },
+  { id: "google-cloudvertexbot", token: "Google-CloudVertexBot", vendor: "Google", category: "search", ipList: "google_common", docs: "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers" },
+  // Agents on Google's infrastructure acting on a person's request (e.g. Project Mariner).
+  { id: "google-agent", token: "Google-Agent", vendor: "Google", category: "user", ipList: "google_user_agents", docs: "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers" },
+  // Fetches the URLs Gemini Notebook (formerly NotebookLM) users add as sources.
+  // Google names no IP list for it specifically.
+  { id: "google-gemininotebook", token: "Google-GeminiNotebook", vendor: "Google", category: "user", ipList: null, docs: "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers" },
   // Applebot powers Siri, Spotlight and Safari search; Apple's model training
   // is controlled separately with the Applebot-Extended token (below).
   { id: "applebot", token: "Applebot", vendor: "Apple", category: "search", ipList: "applebot", docs: "https://support.apple.com/en-us/119829" },
@@ -55,6 +62,9 @@ export const CRAWLERS = [
   { id: "amzn-searchbot", token: "Amzn-SearchBot", vendor: "Amazon", category: "search", ipList: null, docs: "https://developer.amazon.com/amazonbot" },
   { id: "amzn-user", token: "Amzn-User", vendor: "Amazon", category: "user", ipList: null, docs: "https://developer.amazon.com/amazonbot" },
   { id: "duckassistbot", token: "DuckAssistBot", vendor: "DuckDuckGo", category: "search", ipList: "duckassistbot", docs: "https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot" },
+  { id: "youbot", token: "YouBot", vendor: "You.com", category: "search", ipList: null, ipRanges: ["68.67.112.0/24"], docs: "https://you.com/docs/youbot" },
+  // Allen Institute for AI: "used to train open language models".
+  { id: "ai2bot", token: "AI2Bot", vendor: "Ai2", category: "training", ipList: null, docs: "https://allenai.org/crawler" },
   { id: "mistralai-user", token: "MistralAI-User", vendor: "Mistral", category: "user", ipList: "mistral_user", docs: "https://docs.mistral.ai/robots" },
   { id: "mistralai-index", token: "MistralAI-Index", vendor: "Mistral", category: "search", ipList: "mistral_index", docs: "https://docs.mistral.ai/robots" },
   { id: "mistralai-training", token: "MistralAI-Training", vendor: "Mistral", category: "training", ipList: null, docs: "https://docs.mistral.ai/robots" },
@@ -64,7 +74,7 @@ export const CRAWLERS = [
 // vendor's normal crawler (Googlebot, Applebot) reads them to decide how the
 // pages it fetched may be used for AI.
 export const ROBOTS_ONLY_TOKENS = [
-  { id: "google-extended", token: "Google-Extended", vendor: "Google", controls: "Whether Google may use your pages for its Gemini models. Doesn't affect Google Search.", docs: "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers" },
+  { id: "google-extended", token: "Google-Extended", vendor: "Google", controls: "Whether Google may use your pages for its Gemini models. Doesn't affect Google Search.", docs: "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers" },
   { id: "applebot-extended", token: "Applebot-Extended", vendor: "Apple", controls: "Whether Apple may use pages Applebot fetched to train its AI models. Doesn't affect Apple search features.", docs: "https://support.apple.com/en-us/119829" },
 ];
 
