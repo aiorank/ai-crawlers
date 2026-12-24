@@ -9,7 +9,7 @@
     "./data/ai-crawlers.json": "./data/ai-crawlers.json"
   },
   "bin": {
-    "ai-crawlers": "./bin/ai-crawlers.mjs"
+    "ai-crawlers": "bin/ai-crawlers.mjs"
   },
   "files": [
     "src",
