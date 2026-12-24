@@ -278,7 +278,7 @@ No. GPTBot is OpenAI's training crawler. ChatGPT search uses OAI-SearchBot, and 
 A robots.txt token, not a crawler. Googlebot reads it to decide whether Google may use your pages for its Gemini models. It doesn't change how you appear in Google Search.
 
 **How do I know if a "GPTBot" visit is real?**
-Run `verify` with the IP from your logs. OpenAI, Anthropic, Perplexity, Google, Apple, Common Crawl, DuckDuckGo and Mistral publish their IP ranges. You.com prints its range on its docs page. Meta, Amazon, ByteDance and Ai2 don't publish a list, so their visits can't be verified this way.
+Run `verify` with the IP from your logs. OpenAI, Anthropic, Perplexity, Google, Apple, Common Crawl, Amazon, DuckDuckGo and Mistral publish their IP ranges. You.com prints its range on its docs page. Meta, ByteDance and Ai2 don't publish a list, so their crawlers' visits can't be verified this way.
 
 **Does llms.txt help AI cite me?**
 llms.txt is a proposed standard ([llmstxt.org](https://llmstxt.org)): a Markdown file listing your key pages for AI tools. No AI company has said it uses llms.txt for ranking. It's cheap to add and the checker validates its format.
