@@ -1,4 +1,4 @@
-name: "AI crawler access check"
+name: "AI crawler robots.txt check"
 description: "Fail the build when robots.txt blocks ChatGPT, Perplexity, Claude or other AI search crawlers from your site."
 author: "AIORank"
 branding:

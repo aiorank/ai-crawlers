@@ -6,7 +6,7 @@ body:
     id: command
     attributes:
       label: Command you ran
-      placeholder: npx github:aiorank/ai-crawlers check example.com
+      placeholder: npx @aiorank/ai-crawlers check example.com
     validations:
       required: true
   - type: textarea

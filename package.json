@@ -1,6 +1,6 @@
 {
-  "name": "ai-crawlers",
-  "version": "1.0.1",
+  "name": "@aiorank/ai-crawlers",
+  "version": "1.0.2",
   "description": "Which AI crawlers can read your site? The AI crawler list (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and more) from the vendors' own docs, an RFC 9309 robots.txt checker, log analyzer, IP verification, firewall rules and robots.txt templates. No dependencies.",
   "type": "module",
   "main": "./src/index.mjs",

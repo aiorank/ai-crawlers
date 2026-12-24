@@ -2,6 +2,11 @@
 
 Dated changes to the crawler list and the tool. The list's own check date is at the top of the README; the weekly source check moves it forward only when every vendor page and IP list still checks out.
 
+## 1.0.2 (2026-12-24)
+
+- On npm as `@aiorank/ai-crawlers`: `npx @aiorank/ai-crawlers check example.com`. `npx github:aiorank/ai-crawlers` still works.
+- The GitHub Action is now called "AI crawler robots.txt check". Workflows don't change: `uses: aiorank/ai-crawlers@v1`.
+
 ## 1.0.1 (2026-12-23)
 
 - Amazon publishes IP lists for Amazonbot, Amzn-SearchBot and Amzn-User (on developer.amazon.com/amazonbot). `verify`, `logs` and `firewall` now check those three crawlers too; 16 IP lists in all.

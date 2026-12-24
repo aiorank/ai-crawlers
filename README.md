@@ -5,7 +5,7 @@ A maintained list of the <!-- count -->26<!-- /count --> AI crawlers that read w
 It comes with a free checker that tells you which AI crawlers your robots.txt lets in. It needs no API key and no sign-up:
 
 ```bash
-npx github:aiorank/ai-crawlers check example.com
+npx @aiorank/ai-crawlers check example.com
 ```
 
 Use it to answer these questions:
@@ -82,7 +82,7 @@ You need [Node.js](https://nodejs.org) 18 or later. To see which version you hav
 **Option 1: run it without installing** (easiest for a one-off check)
 
 ```bash
-npx github:aiorank/ai-crawlers check example.com
+npx @aiorank/ai-crawlers check example.com
 ```
 
 npx downloads the tool, runs it and leaves nothing installed. The first run takes a few seconds.
@@ -90,16 +90,16 @@ npx downloads the tool, runs it and leaves nothing installed. The first run take
 **Option 2: install the `ai-crawlers` command** (if you'll use it often)
 
 ```bash
-npm install -g https://github.com/aiorank/ai-crawlers/tarball/main
+npm install -g @aiorank/ai-crawlers
 ai-crawlers check example.com
 ```
 
-Use the tarball link shown here: `npm install -g github:aiorank/ai-crawlers` installs a command that can't find its files on current npm versions. Run the same install again to update, and `npm uninstall -g ai-crawlers` to remove it.
+Run the same install again to update, and `npm uninstall -g @aiorank/ai-crawlers` to remove it.
 
 **Option 3: add it to a project** (to use it from your own code, see [Use it as a library](#use-it-as-a-library))
 
 ```bash
-npm install github:aiorank/ai-crawlers
+npm install @aiorank/ai-crawlers
 ```
 
 **Or run it from the source**
@@ -112,14 +112,14 @@ node bin/ai-crawlers.mjs check example.com
 
 It has no dependencies, so there's nothing else to install. `npm test` runs the tests.
 
-The examples below use `npx github:aiorank/ai-crawlers`. If you installed the command (option 2), type `ai-crawlers` instead.
+The examples below use `npx @aiorank/ai-crawlers`. If you installed the command (option 2), type `ai-crawlers` instead.
 
 ## Check your site
 
 ```bash
-npx github:aiorank/ai-crawlers check example.com
-npx github:aiorank/ai-crawlers check https://example.com/blog/post   # rules for one page
-npx github:aiorank/ai-crawlers check example.com --json              # machine-readable
+npx @aiorank/ai-crawlers check example.com
+npx @aiorank/ai-crawlers check https://example.com/blog/post   # rules for one page
+npx @aiorank/ai-crawlers check example.com --json              # machine-readable
 ```
 
 Example output (aiorank.io, 23 Dec 2026, shortened):
@@ -188,13 +188,13 @@ jobs:
 
 `fail-on: search` fails when any AI search or user-triggered crawler (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot and the rest) is blocked, and ignores training crawlers, which many sites block on purpose. The run's summary page shows every crawler with the rule that decided it, and the `blocked` output lists the crawlers that failed it.
 
-The same check works in any CI: `npx github:aiorank/ai-crawlers check example.com --fail-on search` exits with code 3 when it fails.
+The same check works in any CI: `npx @aiorank/ai-crawlers check example.com --fail-on search` exits with code 3 when it fails.
 
 ## Read your server logs
 
 ```bash
-npx github:aiorank/ai-crawlers logs /var/log/nginx/access.log
-npx github:aiorank/ai-crawlers logs access.log access.log.1 old.log.gz --json
+npx @aiorank/ai-crawlers logs /var/log/nginx/access.log
+npx @aiorank/ai-crawlers logs access.log access.log.1 old.log.gz --json
 ```
 
 It reads the standard nginx and Apache log formats (combined and common) and JSON-lines logs, including `.gz` files, and reports:
@@ -210,9 +210,9 @@ The log never leaves your machine: the only network requests are to the companie
 ## Refuse fake AI crawlers
 
 ```bash
-npx github:aiorank/ai-crawlers firewall nginx > /etc/nginx/conf.d/ai-crawlers.conf
-npx github:aiorank/ai-crawlers firewall apache > /etc/apache2/conf-enabled/ai-crawlers.conf
-npx github:aiorank/ai-crawlers firewall cloudflare
+npx @aiorank/ai-crawlers firewall nginx > /etc/nginx/conf.d/ai-crawlers.conf
+npx @aiorank/ai-crawlers firewall apache > /etc/apache2/conf-enabled/ai-crawlers.conf
+npx @aiorank/ai-crawlers firewall cloudflare
 ```
 
 The rules refuse a request that claims to be an AI crawler (GPTBot, ClaudeBot, PerplexityBot and the others with a published IP list) from an IP outside that company's ranges. Real crawlers, people, and crawlers whose company publishes no IP list are let through, so the rules never block anything legitimate. They don't decide which AI crawlers may read your site: robots.txt does that.
@@ -226,7 +226,7 @@ The IP ranges change, so regenerate the file weekly (a cron job works). Both ser
 ## Verify a crawler's IP
 
 ```bash
-npx github:aiorank/ai-crawlers verify 132.196.86.1 --bot gptbot
+npx @aiorank/ai-crawlers verify 132.196.86.1 --bot gptbot
 ```
 
 It downloads the vendor's current IP list and answers `verified`, `failed` (most likely a fake crawler) or `unverifiable` (the vendor publishes no machine-readable list). It exits with code 2 on `failed`, so you can use it in scripts.
@@ -234,7 +234,7 @@ It downloads the vendor's current IP list and answers `verified`, `failed` (most
 ## robots.txt templates
 
 ```bash
-npx github:aiorank/ai-crawlers robots search-not-training
+npx @aiorank/ai-crawlers robots search-not-training
 ```
 
 | Template | Use it when |
@@ -248,11 +248,11 @@ Paste the block into your robots.txt and keep your existing rules for Googlebot,
 ## Use it as a library
 
 ```bash
-npm install github:aiorank/ai-crawlers
+npm install @aiorank/ai-crawlers
 ```
 
 ```js
-import { identify, canFetch, verifyIp, fetchRanges, checkSite, failures, createLogAnalyzer, firewallConfig, CRAWLERS } from "ai-crawlers";
+import { identify, canFetch, verifyIp, fetchRanges, checkSite, failures, createLogAnalyzer, firewallConfig, CRAWLERS } from "@aiorank/ai-crawlers";
 
 identify("Mozilla/5.0 ... (compatible; GPTBot/1.2; +https://openai.com/gptbot)"); // → { id: "gptbot", vendor: "OpenAI", ... }
 canFetch(robotsTxt, "PerplexityBot", "/pricing");                                 // → { allowed: true, matchedRule: null, group: "*" }
